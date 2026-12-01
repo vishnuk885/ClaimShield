@@ -1,0 +1,123 @@
+{
+  "model_version": "v1.0.0",
+  "evaluation_split": "validation",
+  "baseline_and_candidates": [
+    {
+      "model": "Tuned XGBoost (RandomizedSearch)",
+      "accuracy": 0.8799,
+      "precision": 0.910387,
+      "recall": 0.568702,
+      "f1": 0.700078,
+      "roc_auc": 0.892167,
+      "pr_auc": 0.831025
+    },
+    {
+      "model": "Soft Voting Ensemble (RF+GB+XGB)",
+      "accuracy": 0.884603,
+      "precision": 0.964444,
+      "recall": 0.552163,
+      "f1": 0.702265,
+      "roc_auc": 0.89202,
+      "pr_auc": 0.832033
+    },
+    {
+      "model": "Stacking Ensemble (RF+GB+XGB+LR -> LR)",
+      "accuracy": 0.878018,
+      "precision": 0.856373,
+      "recall": 0.60687,
+      "f1": 0.71035,
+      "roc_auc": 0.891899,
+      "pr_auc": 0.832501
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.878018,
+      "precision": 0.893069,
+      "recall": 0.573791,
+      "f1": 0.698683,
+      "roc_auc": 0.889965,
+      "pr_auc": 0.82828
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.873628,
+      "precision": 0.987277,
+      "recall": 0.493639,
+      "f1": 0.658185,
+      "roc_auc": 0.88993,
+      "pr_auc": 0.825185
+    },
+    {
+      "model": "Tuned Random Forest (RandomizedSearch)",
+      "accuracy": 0.877705,
+      "precision": 0.869403,
+      "recall": 0.592875,
+      "f1": 0.704992,
+      "roc_auc": 0.889718,
+      "pr_auc": 0.825706
+    },
+    {
+      "model": "Tuned Gradient Boosting (GridSearch)",
+      "accuracy": 0.879586,
+      "precision": 0.942731,
+      "recall": 0.544529,
+      "f1": 0.690323,
+      "roc_auc": 0.886219,
+      "pr_auc": 0.820063
+    },
+    {
+      "model": "Gradient Boosting",
+      "accuracy": 0.873628,
+      "precision": 0.906582,
+      "recall": 0.543257,
+      "f1": 0.679395,
+      "roc_auc": 0.88381,
+      "pr_auc": 0.814889
+    },
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.817184,
+      "precision": 0.594419,
+      "recall": 0.812977,
+      "f1": 0.686728,
+      "roc_auc": 0.869548,
+      "pr_auc": 0.780077
+    },
+    {
+      "model": "AdaBoost",
+      "accuracy": 0.840389,
+      "precision": 0.863517,
+      "recall": 0.418575,
+      "f1": 0.563839,
+      "roc_auc": 0.858824,
+      "pr_auc": 0.735388
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.800878,
+      "precision": 0.572947,
+      "recall": 0.754453,
+      "f1": 0.65129,
+      "roc_auc": 0.856979,
+      "pr_auc": 0.717558
+    },
+    {
+      "model": "Baseline (Most Frequent)",
+      "accuracy": 0.753528,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.246472
+    }
+  ],
+  "test_finalist": {
+    "model": "Tuned XGBoost",
+    "accuracy": 0.8785750125439037,
+    "precision": 0.923469387755102,
+    "recall": 0.5529531568228105,
+    "f1": 0.6917197452229299,
+    "roc_auc": 0.8826106942271134,
+    "pr_auc": 0.8191216927101103
+  }
+}

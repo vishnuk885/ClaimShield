@@ -1,0 +1,1606 @@
+{
+  "model_version": "v1.0.0",
+  "selected_algorithm": "Tuned XGBoost",
+  "evaluation_split": "test",
+  "evaluated_at": "2026-12-01T14:03:35.031867+00:00",
+  "metrics": {
+    "model": "Tuned XGBoost",
+    "accuracy": 0.8785750125439037,
+    "precision": 0.923469387755102,
+    "recall": 0.5529531568228105,
+    "f1": 0.6917197452229299,
+    "roc_auc": 0.8826106942271134,
+    "pr_auc": 0.8191216927101103
+  },
+  "validation_metrics": {
+    "model": "Tuned XGBoost",
+    "accuracy": 0.8798996550642835,
+    "precision": 0.9103869653767821,
+    "recall": 0.5687022900763359,
+    "f1": 0.7000783085356304,
+    "roc_auc": 0.8921667042575067,
+    "pr_auc": 0.8310254882711907
+  },
+  "confusion_matrix": {
+    "tn": 2959,
+    "fp": 45,
+    "fn": 439,
+    "tp": 543,
+    "matrix": [
+      [
+        2959,
+        45
+      ],
+      [
+        439,
+        543
+      ]
+    ],
+    "labels": [
+      "Non-Fraudulent (0)",
+      "Fraudulent (1)"
+    ]
+  },
+  "roc_curve": {
+    "auc": 0.8826106942271134,
+    "points": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.00067,
+        "tpr": 0.09674
+      },
+      {
+        "fpr": 0.001,
+        "tpr": 0.15886
+      },
+      {
+        "fpr": 0.002,
+        "tpr": 0.37373
+      },
+      {
+        "fpr": 0.00266,
+        "tpr": 0.52546
+      },
+      {
+        "fpr": 0.00533,
+        "tpr": 0.52851
+      },
+      {
+        "fpr": 0.00632,
+        "tpr": 0.5336
+      },
+      {
+        "fpr": 0.00899,
+        "tpr": 0.5387
+      },
+      {
+        "fpr": 0.01165,
+        "tpr": 0.54379
+      },
+      {
+        "fpr": 0.01365,
+        "tpr": 0.54684
+      },
+      {
+        "fpr": 0.01431,
+        "tpr": 0.55193
+      },
+      {
+        "fpr": 0.01565,
+        "tpr": 0.55397
+      },
+      {
+        "fpr": 0.01631,
+        "tpr": 0.56415
+      },
+      {
+        "fpr": 0.01864,
+        "tpr": 0.56619
+      },
+      {
+        "fpr": 0.02031,
+        "tpr": 0.57128
+      },
+      {
+        "fpr": 0.02297,
+        "tpr": 0.57536
+      },
+      {
+        "fpr": 0.02364,
+        "tpr": 0.58045
+      },
+      {
+        "fpr": 0.02597,
+        "tpr": 0.58859
+      },
+      {
+        "fpr": 0.02663,
+        "tpr": 0.59369
+      },
+      {
+        "fpr": 0.0283,
+        "tpr": 0.60081
+      },
+      {
+        "fpr": 0.02963,
+        "tpr": 0.60489
+      },
+      {
+        "fpr": 0.03262,
+        "tpr": 0.60692
+      },
+      {
+        "fpr": 0.03395,
+        "tpr": 0.60998
+      },
+      {
+        "fpr": 0.03662,
+        "tpr": 0.61202
+      },
+      {
+        "fpr": 0.03728,
+        "tpr": 0.61507
+      },
+      {
+        "fpr": 0.03928,
+        "tpr": 0.6222
+      },
+      {
+        "fpr": 0.03995,
+        "tpr": 0.62627
+      },
+      {
+        "fpr": 0.04161,
+        "tpr": 0.62933
+      },
+      {
+        "fpr": 0.04527,
+        "tpr": 0.63442
+      },
+      {
+        "fpr": 0.04727,
+        "tpr": 0.63646
+      },
+      {
+        "fpr": 0.04794,
+        "tpr": 0.64257
+      },
+      {
+        "fpr": 0.05027,
+        "tpr": 0.64766
+      },
+      {
+        "fpr": 0.0526,
+        "tpr": 0.65377
+      },
+      {
+        "fpr": 0.05559,
+        "tpr": 0.65784
+      },
+      {
+        "fpr": 0.05659,
+        "tpr": 0.66293
+      },
+      {
+        "fpr": 0.05992,
+        "tpr": 0.66497
+      },
+      {
+        "fpr": 0.06158,
+        "tpr": 0.67108
+      },
+      {
+        "fpr": 0.06491,
+        "tpr": 0.67413
+      },
+      {
+        "fpr": 0.06824,
+        "tpr": 0.68126
+      },
+      {
+        "fpr": 0.07057,
+        "tpr": 0.68432
+      },
+      {
+        "fpr": 0.0719,
+        "tpr": 0.69246
+      },
+      {
+        "fpr": 0.0749,
+        "tpr": 0.6945
+      },
+      {
+        "fpr": 0.07656,
+        "tpr": 0.69857
+      },
+      {
+        "fpr": 0.07956,
+        "tpr": 0.70163
+      },
+      {
+        "fpr": 0.08023,
+        "tpr": 0.70876
+      },
+      {
+        "fpr": 0.08123,
+        "tpr": 0.71079
+      },
+      {
+        "fpr": 0.08322,
+        "tpr": 0.71487
+      },
+      {
+        "fpr": 0.08722,
+        "tpr": 0.7169
+      },
+      {
+        "fpr": 0.08822,
+        "tpr": 0.72098
+      },
+      {
+        "fpr": 0.08988,
+        "tpr": 0.72607
+      },
+      {
+        "fpr": 0.09154,
+        "tpr": 0.73422
+      },
+      {
+        "fpr": 0.09454,
+        "tpr": 0.73625
+      },
+      {
+        "fpr": 0.09621,
+        "tpr": 0.74033
+      },
+      {
+        "fpr": 0.09887,
+        "tpr": 0.74338
+      },
+      {
+        "fpr": 0.09987,
+        "tpr": 0.74644
+      },
+      {
+        "fpr": 0.10519,
+        "tpr": 0.74949
+      },
+      {
+        "fpr": 0.10686,
+        "tpr": 0.75356
+      },
+      {
+        "fpr": 0.10885,
+        "tpr": 0.75764
+      },
+      {
+        "fpr": 0.11052,
+        "tpr": 0.76375
+      },
+      {
+        "fpr": 0.11218,
+        "tpr": 0.76986
+      },
+      {
+        "fpr": 0.11352,
+        "tpr": 0.77495
+      },
+      {
+        "fpr": 0.11684,
+        "tpr": 0.778
+      },
+      {
+        "fpr": 0.11818,
+        "tpr": 0.78106
+      },
+      {
+        "fpr": 0.1215,
+        "tpr": 0.78513
+      },
+      {
+        "fpr": 0.12284,
+        "tpr": 0.79124
+      },
+      {
+        "fpr": 0.12716,
+        "tpr": 0.79532
+      },
+      {
+        "fpr": 0.12816,
+        "tpr": 0.79837
+      },
+      {
+        "fpr": 0.13216,
+        "tpr": 0.80143
+      },
+      {
+        "fpr": 0.13316,
+        "tpr": 0.80448
+      },
+      {
+        "fpr": 0.13549,
+        "tpr": 0.80652
+      },
+      {
+        "fpr": 0.13615,
+        "tpr": 0.81365
+      },
+      {
+        "fpr": 0.14048,
+        "tpr": 0.81772
+      },
+      {
+        "fpr": 0.14181,
+        "tpr": 0.82179
+      },
+      {
+        "fpr": 0.15379,
+        "tpr": 0.82383
+      },
+      {
+        "fpr": 0.15479,
+        "tpr": 0.82892
+      },
+      {
+        "fpr": 0.15846,
+        "tpr": 0.83096
+      },
+      {
+        "fpr": 0.16644,
+        "tpr": 0.83401
+      },
+      {
+        "fpr": 0.19241,
+        "tpr": 0.83605
+      },
+      {
+        "fpr": 0.20306,
+        "tpr": 0.8391
+      },
+      {
+        "fpr": 0.21538,
+        "tpr": 0.84114
+      },
+      {
+        "fpr": 0.22104,
+        "tpr": 0.8442
+      },
+      {
+        "fpr": 0.2277,
+        "tpr": 0.84623
+      },
+      {
+        "fpr": 0.24134,
+        "tpr": 0.84929
+      },
+      {
+        "fpr": 0.24834,
+        "tpr": 0.85132
+      },
+      {
+        "fpr": 0.25266,
+        "tpr": 0.85438
+      },
+      {
+        "fpr": 0.25632,
+        "tpr": 0.85642
+      },
+      {
+        "fpr": 0.26099,
+        "tpr": 0.86049
+      },
+      {
+        "fpr": 0.28329,
+        "tpr": 0.86253
+      },
+      {
+        "fpr": 0.29028,
+        "tpr": 0.8666
+      },
+      {
+        "fpr": 0.30459,
+        "tpr": 0.86864
+      },
+      {
+        "fpr": 0.30892,
+        "tpr": 0.87169
+      },
+      {
+        "fpr": 0.32823,
+        "tpr": 0.87373
+      },
+      {
+        "fpr": 0.33123,
+        "tpr": 0.87678
+      },
+      {
+        "fpr": 0.35786,
+        "tpr": 0.87882
+      },
+      {
+        "fpr": 0.36518,
+        "tpr": 0.88187
+      },
+      {
+        "fpr": 0.38349,
+        "tpr": 0.88391
+      },
+      {
+        "fpr": 0.39814,
+        "tpr": 0.88798
+      },
+      {
+        "fpr": 0.41112,
+        "tpr": 0.89002
+      },
+      {
+        "fpr": 0.43009,
+        "tpr": 0.89308
+      },
+      {
+        "fpr": 0.4534,
+        "tpr": 0.89511
+      },
+      {
+        "fpr": 0.45972,
+        "tpr": 0.89817
+      },
+      {
+        "fpr": 0.48802,
+        "tpr": 0.9002
+      },
+      {
+        "fpr": 0.49734,
+        "tpr": 0.90326
+      },
+      {
+        "fpr": 0.51698,
+        "tpr": 0.9053
+      },
+      {
+        "fpr": 0.53362,
+        "tpr": 0.90835
+      },
+      {
+        "fpr": 0.5536,
+        "tpr": 0.91039
+      },
+      {
+        "fpr": 0.57024,
+        "tpr": 0.91344
+      },
+      {
+        "fpr": 0.57623,
+        "tpr": 0.91548
+      },
+      {
+        "fpr": 0.58955,
+        "tpr": 0.91853
+      },
+      {
+        "fpr": 0.60486,
+        "tpr": 0.92057
+      },
+      {
+        "fpr": 0.62583,
+        "tpr": 0.92464
+      },
+      {
+        "fpr": 0.6488,
+        "tpr": 0.92668
+      },
+      {
+        "fpr": 0.65945,
+        "tpr": 0.93075
+      },
+      {
+        "fpr": 0.66877,
+        "tpr": 0.93279
+      },
+      {
+        "fpr": 0.67577,
+        "tpr": 0.93585
+      },
+      {
+        "fpr": 0.69274,
+        "tpr": 0.9389
+      },
+      {
+        "fpr": 0.72437,
+        "tpr": 0.94297
+      },
+      {
+        "fpr": 0.73169,
+        "tpr": 0.94501
+      },
+      {
+        "fpr": 0.73535,
+        "tpr": 0.94807
+      },
+      {
+        "fpr": 0.73835,
+        "tpr": 0.9501
+      },
+      {
+        "fpr": 0.74767,
+        "tpr": 0.95418
+      },
+      {
+        "fpr": 0.77597,
+        "tpr": 0.95621
+      },
+      {
+        "fpr": 0.78196,
+        "tpr": 0.95927
+      },
+      {
+        "fpr": 0.79261,
+        "tpr": 0.9613
+      },
+      {
+        "fpr": 0.80692,
+        "tpr": 0.96334
+      },
+      {
+        "fpr": 0.83921,
+        "tpr": 0.9664
+      },
+      {
+        "fpr": 0.85519,
+        "tpr": 0.96945
+      },
+      {
+        "fpr": 0.86119,
+        "tpr": 0.97149
+      },
+      {
+        "fpr": 0.8735,
+        "tpr": 0.97556
+      },
+      {
+        "fpr": 0.88049,
+        "tpr": 0.9776
+      },
+      {
+        "fpr": 0.88682,
+        "tpr": 0.98065
+      },
+      {
+        "fpr": 0.89481,
+        "tpr": 0.98269
+      },
+      {
+        "fpr": 0.91711,
+        "tpr": 0.98574
+      },
+      {
+        "fpr": 0.93442,
+        "tpr": 0.98778
+      },
+      {
+        "fpr": 0.93975,
+        "tpr": 0.99084
+      },
+      {
+        "fpr": 0.9484,
+        "tpr": 0.99287
+      },
+      {
+        "fpr": 0.95972,
+        "tpr": 0.99695
+      },
+      {
+        "fpr": 0.99168,
+        "tpr": 0.99898
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ]
+  },
+  "precision_recall_curve": {
+    "average_precision": 0.8191216927101103,
+    "baseline": 0.24636,
+    "points": [
+      {
+        "recall": 1.0,
+        "precision": 0.24636
+      },
+      {
+        "recall": 0.99796,
+        "precision": 0.24791
+      },
+      {
+        "recall": 0.99796,
+        "precision": 0.25
+      },
+      {
+        "recall": 0.99796,
+        "precision": 0.25212
+      },
+      {
+        "recall": 0.99491,
+        "precision": 0.2535
+      },
+      {
+        "recall": 0.99185,
+        "precision": 0.25491
+      },
+      {
+        "recall": 0.98982,
+        "precision": 0.2566
+      },
+      {
+        "recall": 0.98778,
+        "precision": 0.25832
+      },
+      {
+        "recall": 0.98473,
+        "precision": 0.25981
+      },
+      {
+        "recall": 0.98473,
+        "precision": 0.26213
+      },
+      {
+        "recall": 0.98371,
+        "precision": 0.26422
+      },
+      {
+        "recall": 0.97963,
+        "precision": 0.26553
+      },
+      {
+        "recall": 0.97556,
+        "precision": 0.26685
+      },
+      {
+        "recall": 0.97454,
+        "precision": 0.26905
+      },
+      {
+        "recall": 0.97047,
+        "precision": 0.27043
+      },
+      {
+        "recall": 0.96741,
+        "precision": 0.27213
+      },
+      {
+        "recall": 0.9664,
+        "precision": 0.27444
+      },
+      {
+        "recall": 0.96538,
+        "precision": 0.27679
+      },
+      {
+        "recall": 0.96334,
+        "precision": 0.27889
+      },
+      {
+        "recall": 0.96232,
+        "precision": 0.28133
+      },
+      {
+        "recall": 0.9613,
+        "precision": 0.28391
+      },
+      {
+        "recall": 0.95927,
+        "precision": 0.28615
+      },
+      {
+        "recall": 0.95621,
+        "precision": 0.28813
+      },
+      {
+        "recall": 0.95519,
+        "precision": 0.29076
+      },
+      {
+        "recall": 0.95418,
+        "precision": 0.29345
+      },
+      {
+        "recall": 0.95214,
+        "precision": 0.29589
+      },
+      {
+        "recall": 0.94603,
+        "precision": 0.29709
+      },
+      {
+        "recall": 0.94196,
+        "precision": 0.29897
+      },
+      {
+        "recall": 0.94196,
+        "precision": 0.30219
+      },
+      {
+        "recall": 0.94094,
+        "precision": 0.30515
+      },
+      {
+        "recall": 0.93686,
+        "precision": 0.30718
+      },
+      {
+        "recall": 0.93686,
+        "precision": 0.3106
+      },
+      {
+        "recall": 0.93381,
+        "precision": 0.31308
+      },
+      {
+        "recall": 0.93075,
+        "precision": 0.31561
+      },
+      {
+        "recall": 0.92872,
+        "precision": 0.31855
+      },
+      {
+        "recall": 0.92464,
+        "precision": 0.32085
+      },
+      {
+        "recall": 0.92464,
+        "precision": 0.32463
+      },
+      {
+        "recall": 0.92159,
+        "precision": 0.32742
+      },
+      {
+        "recall": 0.92159,
+        "precision": 0.33138
+      },
+      {
+        "recall": 0.91955,
+        "precision": 0.33469
+      },
+      {
+        "recall": 0.91752,
+        "precision": 0.33809
+      },
+      {
+        "recall": 0.9165,
+        "precision": 0.34195
+      },
+      {
+        "recall": 0.91242,
+        "precision": 0.34475
+      },
+      {
+        "recall": 0.91141,
+        "precision": 0.34879
+      },
+      {
+        "recall": 0.90835,
+        "precision": 0.35215
+      },
+      {
+        "recall": 0.90835,
+        "precision": 0.3568
+      },
+      {
+        "recall": 0.90631,
+        "precision": 0.36076
+      },
+      {
+        "recall": 0.9053,
+        "precision": 0.36524
+      },
+      {
+        "recall": 0.90428,
+        "precision": 0.36985
+      },
+      {
+        "recall": 0.90122,
+        "precision": 0.37373
+      },
+      {
+        "recall": 0.9002,
+        "precision": 0.37859
+      },
+      {
+        "recall": 0.89817,
+        "precision": 0.38315
+      },
+      {
+        "recall": 0.89817,
+        "precision": 0.38872
+      },
+      {
+        "recall": 0.89511,
+        "precision": 0.39311
+      },
+      {
+        "recall": 0.89409,
+        "precision": 0.39855
+      },
+      {
+        "recall": 0.89308,
+        "precision": 0.40415
+      },
+      {
+        "recall": 0.89206,
+        "precision": 0.40992
+      },
+      {
+        "recall": 0.89002,
+        "precision": 0.4154
+      },
+      {
+        "recall": 0.88798,
+        "precision": 0.42105
+      },
+      {
+        "recall": 0.88493,
+        "precision": 0.4264
+      },
+      {
+        "recall": 0.88289,
+        "precision": 0.43242
+      },
+      {
+        "recall": 0.88187,
+        "precision": 0.43915
+      },
+      {
+        "recall": 0.87984,
+        "precision": 0.44559
+      },
+      {
+        "recall": 0.8778,
+        "precision": 0.45226
+      },
+      {
+        "recall": 0.87678,
+        "precision": 0.45969
+      },
+      {
+        "recall": 0.87373,
+        "precision": 0.4663
+      },
+      {
+        "recall": 0.87169,
+        "precision": 0.47371
+      },
+      {
+        "recall": 0.86965,
+        "precision": 0.4814
+      },
+      {
+        "recall": 0.86762,
+        "precision": 0.48937
+      },
+      {
+        "recall": 0.86354,
+        "precision": 0.49649
+      },
+      {
+        "recall": 0.86151,
+        "precision": 0.50507
+      },
+      {
+        "recall": 0.86049,
+        "precision": 0.51462
+      },
+      {
+        "recall": 0.85642,
+        "precision": 0.52268
+      },
+      {
+        "recall": 0.85132,
+        "precision": 0.53046
+      },
+      {
+        "recall": 0.84827,
+        "precision": 0.53986
+      },
+      {
+        "recall": 0.84521,
+        "precision": 0.54967
+      },
+      {
+        "recall": 0.84216,
+        "precision": 0.55992
+      },
+      {
+        "recall": 0.8391,
+        "precision": 0.57064
+      },
+      {
+        "recall": 0.83707,
+        "precision": 0.58257
+      },
+      {
+        "recall": 0.83503,
+        "precision": 0.59507
+      },
+      {
+        "recall": 0.83503,
+        "precision": 0.60967
+      },
+      {
+        "recall": 0.83299,
+        "precision": 0.62348
+      },
+      {
+        "recall": 0.82892,
+        "precision": 0.63643
+      },
+      {
+        "recall": 0.82179,
+        "precision": 0.64767
+      },
+      {
+        "recall": 0.8167,
+        "precision": 0.66117
+      },
+      {
+        "recall": 0.80041,
+        "precision": 0.6661
+      },
+      {
+        "recall": 0.79124,
+        "precision": 0.67742
+      },
+      {
+        "recall": 0.778,
+        "precision": 0.68582
+      },
+      {
+        "recall": 0.76273,
+        "precision": 0.69288
+      },
+      {
+        "recall": 0.74949,
+        "precision": 0.70229
+      },
+      {
+        "recall": 0.73931,
+        "precision": 0.71527
+      },
+      {
+        "recall": 0.72607,
+        "precision": 0.72607
+      },
+      {
+        "recall": 0.71385,
+        "precision": 0.73867
+      },
+      {
+        "recall": 0.69857,
+        "precision": 0.74891
+      },
+      {
+        "recall": 0.68432,
+        "precision": 0.76104
+      },
+      {
+        "recall": 0.67312,
+        "precision": 0.77765
+      },
+      {
+        "recall": 0.6609,
+        "precision": 0.79437
+      },
+      {
+        "recall": 0.64664,
+        "precision": 0.80995
+      },
+      {
+        "recall": 0.63136,
+        "precision": 0.82557
+      },
+      {
+        "recall": 0.61609,
+        "precision": 0.84262
+      },
+      {
+        "recall": 0.60489,
+        "precision": 0.86715
+      },
+      {
+        "recall": 0.58554,
+        "precision": 0.8819
+      },
+      {
+        "recall": 0.56925,
+        "precision": 0.90307
+      },
+      {
+        "recall": 0.55193,
+        "precision": 0.92491
+      },
+      {
+        "recall": 0.53768,
+        "precision": 0.95479
+      },
+      {
+        "recall": 0.52138,
+        "precision": 0.98462
+      },
+      {
+        "recall": 0.4888,
+        "precision": 0.98563
+      },
+      {
+        "recall": 0.45519,
+        "precision": 0.98458
+      },
+      {
+        "recall": 0.42261,
+        "precision": 0.98575
+      },
+      {
+        "recall": 0.389,
+        "precision": 0.98454
+      },
+      {
+        "recall": 0.35642,
+        "precision": 0.98592
+      },
+      {
+        "recall": 0.32281,
+        "precision": 0.98447
+      },
+      {
+        "recall": 0.28921,
+        "precision": 0.9827
+      },
+      {
+        "recall": 0.2556,
+        "precision": 0.98047
+      },
+      {
+        "recall": 0.222,
+        "precision": 0.97758
+      },
+      {
+        "recall": 0.18941,
+        "precision": 0.97895
+      },
+      {
+        "recall": 0.15682,
+        "precision": 0.98089
+      },
+      {
+        "recall": 0.12322,
+        "precision": 0.98374
+      },
+      {
+        "recall": 0.09063,
+        "precision": 0.98889
+      },
+      {
+        "recall": 0.05703,
+        "precision": 0.98246
+      },
+      {
+        "recall": 0.02342,
+        "precision": 0.95833
+      }
+    ]
+  },
+  "feature_importance": {
+    "built_in_top_features": [
+      {
+        "feature": "Is_Specialist_Office",
+        "importance": 0.151099
+      },
+      {
+        "feature": "Provider_Type_Specialist Office",
+        "importance": 0.048112
+      },
+      {
+        "feature": "High_Distance_Flag",
+        "importance": 0.036104
+      },
+      {
+        "feature": "Provider_Risk_Combo_Specialist Office__Cardiology",
+        "importance": 0.034458
+      },
+      {
+        "feature": "Provider_Risk_Combo_Specialist Office__Orthopedics",
+        "importance": 0.033996
+      },
+      {
+        "feature": "Number_of_Procedures",
+        "importance": 0.026169
+      },
+      {
+        "feature": "Admission_Type_Urgent",
+        "importance": 0.01939
+      },
+      {
+        "feature": "Admission_Type_Elective",
+        "importance": 0.017102
+      },
+      {
+        "feature": "Procedure_Code_99203",
+        "importance": 0.014083
+      },
+      {
+        "feature": "Admission_Type_Trauma",
+        "importance": 0.013405
+      },
+      {
+        "feature": "Admission_Type_Newborn",
+        "importance": 0.012348
+      },
+      {
+        "feature": "Admission_Type_Emergency",
+        "importance": 0.011886
+      },
+      {
+        "feature": "Procedure_Code_99213",
+        "importance": 0.011729
+      },
+      {
+        "feature": "Diagnosis_Code_J02.9",
+        "importance": 0.010661
+      },
+      {
+        "feature": "Provider_Risk_Combo_Specialist Office__Psychiatry",
+        "importance": 0.010378
+      },
+      {
+        "feature": "Provider_Specialty_Neurology",
+        "importance": 0.00959
+      },
+      {
+        "feature": "Diagnosis_Code_R05",
+        "importance": 0.0093
+      },
+      {
+        "feature": "Provider_Specialty_Psychiatry",
+        "importance": 0.009186
+      },
+      {
+        "feature": "Amount_Per_Stay_Day",
+        "importance": 0.008875
+      },
+      {
+        "feature": "Amount_Per_Procedure",
+        "importance": 0.008596
+      }
+    ],
+    "permutation_top_features": [
+      {
+        "feature": "Number_of_Procedures",
+        "importance_mean": 0.122035,
+        "importance_std": 0.003821
+      },
+      {
+        "feature": "Provider_Type",
+        "importance_mean": 0.112001,
+        "importance_std": 0.004547
+      },
+      {
+        "feature": "Claim_Amount",
+        "importance_mean": 0.085373,
+        "importance_std": 0.002097
+      },
+      {
+        "feature": "Provider_Patient_Distance_Miles",
+        "importance_mean": 0.069768,
+        "importance_std": 0.005845
+      },
+      {
+        "feature": "Admission_Type",
+        "importance_mean": 0.056355,
+        "importance_std": 0.005234
+      },
+      {
+        "feature": "Provider_Specialty",
+        "importance_mean": 0.0223,
+        "importance_std": 0.001304
+      },
+      {
+        "feature": "Procedure_Code",
+        "importance_mean": 0.016708,
+        "importance_std": 0.000753
+      },
+      {
+        "feature": "Diagnosis_Code",
+        "importance_mean": 0.008534,
+        "importance_std": 0.000791
+      },
+      {
+        "feature": "Length_of_Stay_Days",
+        "importance_mean": 0.005642,
+        "importance_std": 0.000943
+      },
+      {
+        "feature": "Service_Date",
+        "importance_mean": 0.001286,
+        "importance_std": 0.00129
+      },
+      {
+        "feature": "Deductible_Amount",
+        "importance_mean": 0.000689,
+        "importance_std": 0.000697
+      },
+      {
+        "feature": "Provider_City",
+        "importance_mean": 0.00051,
+        "importance_std": 0.000225
+      },
+      {
+        "feature": "Claim_Date",
+        "importance_mean": 0.000503,
+        "importance_std": 0.000969
+      },
+      {
+        "feature": "Patient_Age",
+        "importance_mean": 0.000177,
+        "importance_std": 0.000465
+      },
+      {
+        "feature": "Patient_State",
+        "importance_mean": 9.7e-05,
+        "importance_std": 0.000627
+      },
+      {
+        "feature": "Policy_Expiration_Date",
+        "importance_mean": 7.5e-05,
+        "importance_std": 0.000318
+      },
+      {
+        "feature": "Number_of_Previous_Claims_Patient",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "Claim_Submitted_Late",
+        "importance_mean": -2.4e-05,
+        "importance_std": 8e-06
+      },
+      {
+        "feature": "Patient_City",
+        "importance_mean": -4.1e-05,
+        "importance_std": 0.000222
+      },
+      {
+        "feature": "Provider_State",
+        "importance_mean": -9.6e-05,
+        "importance_std": 0.000222
+      }
+    ],
+    "shap_top_features": [
+      {
+        "feature": "Number_of_Procedures",
+        "mean_abs_shap": 0.352643
+      },
+      {
+        "feature": "High_Distance_Flag",
+        "mean_abs_shap": 0.284081
+      },
+      {
+        "feature": "Is_Specialist_Office",
+        "mean_abs_shap": 0.280738
+      },
+      {
+        "feature": "Provider_Patient_Distance_Miles",
+        "mean_abs_shap": 0.240407
+      },
+      {
+        "feature": "Amount_Per_Procedure",
+        "mean_abs_shap": 0.213356
+      },
+      {
+        "feature": "Provider_Risk_Combo_Specialist Office__Orthopedics",
+        "mean_abs_shap": 0.185924
+      },
+      {
+        "feature": "Provider_Risk_Combo_Specialist Office__Cardiology",
+        "mean_abs_shap": 0.163081
+      },
+      {
+        "feature": "Claim_Amount",
+        "mean_abs_shap": 0.145418
+      },
+      {
+        "feature": "Amount_Per_Stay_Day",
+        "mean_abs_shap": 0.144369
+      },
+      {
+        "feature": "Admission_Type_Elective",
+        "mean_abs_shap": 0.136411
+      },
+      {
+        "feature": "Admission_Type_Emergency",
+        "mean_abs_shap": 0.134813
+      },
+      {
+        "feature": "Admission_Type_Urgent",
+        "mean_abs_shap": 0.12759
+      },
+      {
+        "feature": "Procedure_Code_99203",
+        "mean_abs_shap": 0.112289
+      },
+      {
+        "feature": "Admission_Type_Trauma",
+        "mean_abs_shap": 0.089765
+      },
+      {
+        "feature": "Procedure_Code_99213",
+        "mean_abs_shap": 0.089304
+      },
+      {
+        "feature": "Admission_Type_Newborn",
+        "mean_abs_shap": 0.063864
+      },
+      {
+        "feature": "Diagnosis_Code_R05",
+        "mean_abs_shap": 0.063733
+      },
+      {
+        "feature": "Diagnosis_Code_J02.9",
+        "mean_abs_shap": 0.058986
+      },
+      {
+        "feature": "Service_Month",
+        "mean_abs_shap": 0.053196
+      },
+      {
+        "feature": "CoPay_Amount",
+        "mean_abs_shap": 0.04343
+      }
+    ]
+  },
+  "cross_validation": {
+    "Logistic Regression": {
+      "folds": [
+        0.85736,
+        0.86913,
+        0.83651,
+        0.84329,
+        0.85882
+      ],
+      "mean_roc_auc": 0.85302,
+      "std_roc_auc": 0.01166
+    },
+    "Random Forest": {
+      "folds": [
+        0.88536,
+        0.89777,
+        0.86969,
+        0.87143,
+        0.88258
+      ],
+      "mean_roc_auc": 0.88137,
+      "std_roc_auc": 0.01021
+    },
+    "Gradient Boosting": {
+      "folds": [
+        0.88512,
+        0.89738,
+        0.86581,
+        0.86887,
+        0.88335
+      ],
+      "mean_roc_auc": 0.88011,
+      "std_roc_auc": 0.01153
+    },
+    "AdaBoost": {
+      "folds": [
+        0.86288,
+        0.86492,
+        0.84117,
+        0.83304,
+        0.85689
+      ],
+      "mean_roc_auc": 0.85178,
+      "std_roc_auc": 0.01253
+    },
+    "XGBoost": {
+      "folds": [
+        0.88898,
+        0.90546,
+        0.86814,
+        0.87551,
+        0.89127
+      ],
+      "mean_roc_auc": 0.88587,
+      "std_roc_auc": 0.01299
+    }
+  },
+  "error_analysis": {
+    "outcome_stats": [
+      {
+        "outcome": "TP",
+        "count": 543,
+        "avg_claim_amount": 1216874.52,
+        "avg_probability": 0.9224,
+        "avg_procedures": 7.28
+      },
+      {
+        "outcome": "TN",
+        "count": 2959,
+        "avg_claim_amount": 1216660.47,
+        "avg_probability": 0.1103,
+        "avg_procedures": 5.15
+      },
+      {
+        "outcome": "FP",
+        "count": 45,
+        "avg_claim_amount": 1388655.71,
+        "avg_probability": 0.6135,
+        "avg_procedures": 6.51
+      },
+      {
+        "outcome": "FN",
+        "count": 439,
+        "avg_claim_amount": 1354402.05,
+        "avg_probability": 0.271,
+        "avg_procedures": 5.36
+      }
+    ],
+    "by_provider_type": [
+      {
+        "provider_type": "Clinic",
+        "fp": 5,
+        "fn": 77,
+        "tp": 21,
+        "tn": 492
+      },
+      {
+        "provider_type": "Hospital",
+        "fp": 6,
+        "fn": 69,
+        "tp": 26,
+        "tn": 518
+      },
+      {
+        "provider_type": "Laboratory",
+        "fp": 5,
+        "fn": 75,
+        "tp": 26,
+        "tn": 460
+      },
+      {
+        "provider_type": "Pharmacy",
+        "fp": 5,
+        "fn": 73,
+        "tp": 24,
+        "tn": 469
+      },
+      {
+        "provider_type": "Specialist Office",
+        "fp": 17,
+        "fn": 70,
+        "tp": 425,
+        "tn": 510
+      },
+      {
+        "provider_type": "Urgent Care",
+        "fp": 7,
+        "fn": 75,
+        "tp": 21,
+        "tn": 510
+      }
+    ]
+  },
+  "model_diversity": {
+    "models": [
+      "LogReg",
+      "DecisionTree",
+      "RandomForest",
+      "GradientBoost",
+      "XGBoost",
+      "AdaBoost"
+    ],
+    "disagreement_matrix": {
+      "LogReg": {
+        "LogReg": 0.0,
+        "DecisionTree": 0.153,
+        "RandomForest": 0.1765,
+        "GradientBoost": 0.1878,
+        "XGBoost": 0.1812,
+        "AdaBoost": 0.2051
+      },
+      "DecisionTree": {
+        "LogReg": 0.153,
+        "DecisionTree": 0.0,
+        "RandomForest": 0.1772,
+        "GradientBoost": 0.206,
+        "XGBoost": 0.195,
+        "AdaBoost": 0.2408
+      },
+      "RandomForest": {
+        "LogReg": 0.1765,
+        "DecisionTree": 0.1772,
+        "RandomForest": 0.0,
+        "GradientBoost": 0.0464,
+        "XGBoost": 0.0367,
+        "AdaBoost": 0.0862
+      },
+      "GradientBoost": {
+        "LogReg": 0.1878,
+        "DecisionTree": 0.206,
+        "RandomForest": 0.0464,
+        "GradientBoost": 0.0,
+        "XGBoost": 0.0292,
+        "AdaBoost": 0.0536
+      },
+      "XGBoost": {
+        "LogReg": 0.1812,
+        "DecisionTree": 0.195,
+        "RandomForest": 0.0367,
+        "GradientBoost": 0.0292,
+        "XGBoost": 0.0,
+        "AdaBoost": 0.069
+      },
+      "AdaBoost": {
+        "LogReg": 0.2051,
+        "DecisionTree": 0.2408,
+        "RandomForest": 0.0862,
+        "GradientBoost": 0.0536,
+        "XGBoost": 0.069,
+        "AdaBoost": 0.0
+      }
+    },
+    "error_correlation_matrix": {
+      "LogReg": {
+        "LogReg": 1.0,
+        "DecisionTree": 0.5057,
+        "RandomForest": 0.3675,
+        "GradientBoost": 0.3222,
+        "XGBoost": 0.3472,
+        "AdaBoost": 0.308
+      },
+      "DecisionTree": {
+        "LogReg": 0.5057,
+        "DecisionTree": 1.0,
+        "RandomForest": 0.3286,
+        "GradientBoost": 0.2114,
+        "XGBoost": 0.2545,
+        "AdaBoost": 0.1527
+      },
+      "RandomForest": {
+        "LogReg": 0.3675,
+        "DecisionTree": 0.3286,
+        "RandomForest": 1.0,
+        "GradientBoost": 0.7824,
+        "XGBoost": 0.8278,
+        "AdaBoost": 0.6527
+      },
+      "GradientBoost": {
+        "LogReg": 0.3222,
+        "DecisionTree": 0.2114,
+        "RandomForest": 0.7824,
+        "GradientBoost": 1.0,
+        "XGBoost": 0.8622,
+        "AdaBoost": 0.7885
+      },
+      "XGBoost": {
+        "LogReg": 0.3472,
+        "DecisionTree": 0.2545,
+        "RandomForest": 0.8278,
+        "GradientBoost": 0.8622,
+        "XGBoost": 1.0,
+        "AdaBoost": 0.724
+      },
+      "AdaBoost": {
+        "LogReg": 0.308,
+        "DecisionTree": 0.1527,
+        "RandomForest": 0.6527,
+        "GradientBoost": 0.7885,
+        "XGBoost": 0.724,
+        "AdaBoost": 1.0
+      }
+    }
+  }
+}
