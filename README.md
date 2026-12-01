@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="docs/assets/claimshield-banner.gif"
+       width="100%"
+       alt="ClaimShield animated banner">
+</p>
 <div align="center">
 
 # 🛡️ ClaimShield
