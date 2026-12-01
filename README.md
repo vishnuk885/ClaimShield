@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ClaimShield — Healthcare Insurance Claim Fraud Detection System
 
 ClaimShield is an end-to-end machine learning and full-stack web application for triaging healthcare insurance claims for potential fraud risk. It combines a scikit-learn and XGBoost ensemble pipeline (`models/model_pipeline.joblib`), a FastAPI backend (`backend/app.py`), MongoDB Atlas persistence (`claimshield`), and a React + TypeScript operational dashboard (`frontend/`).
@@ -210,3 +211,7 @@ npm run build
 - **Synthetic Training Data:** Patterns reflect `synthetic_health_claims.csv`; retraining on real audited payer claims is required prior to clinical/financial deployment.
 - **No Automated Rejections:** Predictions serve strictly as risk triage scores for human Fraud Analysts and Auditors.
 - **Fairness & Privacy:** Patient/hospital identifiers are excluded from ML features; sensitive credentials remain isolated in `backend/.env`.
+=======
+# ClaimShield
+ClaimShield is an ML-powered healthcare insurance fraud detection platform that analyzes insurance claims, predicts potential fraud, assesses risk levels, and provides interactive dashboards, analytics, and investigation tools to support faster, data-driven decisions.
+>>>>>>> 971d74f33c7d0550ead5429ffbe189da692e0225
