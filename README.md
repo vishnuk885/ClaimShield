@@ -1,102 +1,483 @@
-<<<<<<< HEAD
-# ClaimShield — Healthcare Insurance Claim Fraud Detection System
+<div align="center">
 
-ClaimShield is an end-to-end machine learning and full-stack web application for triaging healthcare insurance claims for potential fraud risk. It combines a scikit-learn and XGBoost ensemble pipeline (`models/model_pipeline.joblib`), a FastAPI backend (`backend/app.py`), MongoDB Atlas persistence (`claimshield`), and a React + TypeScript operational dashboard (`frontend/`).
+# 🛡️ ClaimShield
 
-> **Important Governance & Synthetic Data Notice:**
-> - The machine learning pipeline is trained on `dataset/synthetic_health_claims.csv` (a synthetic Kaggle healthcare claims dataset). Model metrics demonstrate performance on this synthetic dataset and do **not** represent validated performance on real-world payer claims.
-> - A model prediction is a **probabilistic risk signal**, not proof of fraud. ClaimShield never automatically rejects a claim based solely on ML output; all flagged cases require human Special Investigations Unit (SIU) review.
+### Healthcare Insurance Claim Fraud Detection System
 
----
+**Intelligent Claim Analysis · Machine Learning · Risk Assessment · Investigation Management**
 
-## 1. Problem Statement & Objectives
+An end-to-end machine learning-powered healthcare insurance claim fraud detection platform designed to identify suspicious claims, assess potential fraud risks, and support data-driven investigation workflows.
 
-Healthcare claim fraud (phantom billing, upcoding, unnecessary procedures, anomalous provider-patient patterns) drains payer resources when manual auditing cannot inspect every claim at submission time.
+<br/>
 
-### Objectives
-- Inspect, clean, and analyze the supplied `dataset/synthetic_health_claims.csv` without data leakage.
-- Engineer reproducible single-claim features inside a scikit-learn transformer (`ml_core/features.py`).
-- Train, cross-validate, tune, and compare multiple classification algorithms and ensembles.
-- Persist the entire preprocessing + feature-engineering + model pipeline in `models/model_pipeline.joblib`.
-- Serve real-time predictions via FastAPI with Argon2 + JWT RBAC authentication and MongoDB Atlas persistence.
-- Provide a full React + TypeScript interface for Claims Management, Fraud Scoring, SIU Investigations, Analytics, Model Evaluation, Reports, Notifications, and Administration.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-Enabled-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Machine Learning](https://img.shields.io/badge/Machine-Learning-FF7043?style=for-the-badge)
 
----
+<br/>
 
-## 2. Dataset Source & Schema Description
+[Features](#-key-features) · [Architecture](#-system-architecture) · [ML Pipeline](#-machine-learning-pipeline) · [Installation](#-installation-and-setup) · [API](#-api-reference) · [Testing](#-testing)
 
-- **Primary File:** `dataset/synthetic_health_claims.csv` (20,100 rows, 30 columns)
-- **Cleaned Output:** `dataset/processed/claims_cleaned.csv` (19,928 unique claims after removing 28 exact duplicate rows and 72 contradictory `Claim_ID` pairs / 144 rows with identical features and opposing labels)
-- **Target Variable:** `Is_Fraudulent` (`False`: 15,017 / 75.36%, `True`: 4,911 / 24.64% after cleaning)
-- **Prediction Unit:** Individual healthcare insurance claim (`Claim_ID`)
-- **Excluded Identifiers (Leakage Prevention):** `Patient_ID`, `Policy_Number`, `Claim_ID`, `Hospital_ID`
-- **25 Inference Input Features (`RAW_INPUT_COLUMNS`):**
-  - Dates: `Claim_Date`, `Service_Date`, `Policy_Expiration_Date`
-  - Numerical: `Claim_Amount`, `Patient_Age`, `Number_of_Procedures`, `Length_of_Stay_Days`, `Deductible_Amount`, `CoPay_Amount`, `Number_of_Previous_Claims_Patient`, `Number_of_Previous_Claims_Provider`, `Provider_Patient_Distance_Miles`
-  - Categorical & Boolean: `Patient_Gender`, `Patient_City`, `Patient_State`, `Provider_Type`, `Provider_Specialty`, `Provider_City`, `Provider_State`, `Diagnosis_Code`, `Procedure_Code` (cast as nominal string), `Admission_Type`, `Discharge_Type`, `Service_Type`, `Claim_Submitted_Late`
+<br/>
+
+**Repository:** [ClaimShield](https://github.com/vishnuk885/ClaimShield)
+
+</div>
 
 ---
 
-## 3. Machine Learning Methodology
+## 📌 Table of Contents
 
-All 33 sections are implemented and executed in `notebooks/final_ml_project.ipynb`:
-1. **Cleaning & Split:** Stratified split into Train (64%), Validation (16%), and untouched Test (20%) with `random_state=42`.
-2. **Feature Engineering (`ml_core.features.ClaimFeatureEngineer`):**
-   - Temporal lags & calendar fields (`Days_To_Submit`, `Days_Until_Policy_Expiry`, `Claim_Month`, `Claim_DayOfWeek`, `Service_Month`)
-   - Billing ratios (`Claim_Amount_Log`, `Amount_Per_Procedure`, `Amount_Per_Stay_Day`, `Total_Out_Of_Pocket`, `Out_Of_Pocket_Ratio`)
-   - Geographic & clinical indicators (`Out_Of_State_Flag`, `Out_Of_City_Flag`, `High_Distance_Flag`, `Is_Specialist_Office`, `Claim_Submitted_Late_Int`)
-   - Domain combinations (`Provider_Risk_Combo`, `Service_Admission_Combo`)
-3. **Algorithms Compared:** Dummy Baseline, Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, AdaBoost, XGBoost, Tuned GB (`GridSearchCV`), Tuned XGBoost (`RandomizedSearchCV`), Tuned Random Forest (`RandomizedSearchCV`), Soft Voting Ensemble, and Stacking Ensemble.
-4. **Explainability & Diagnostics:** Built-in feature importance, Permutation Importance, SHAP TreeExplainer, Model Diversity (disagreement & error correlation), Learning Curve, and Error Analysis.
-5. **Persistence:** Full `Pipeline([("prep", ...), ("clf", ...)])` exported to `models/model_pipeline.joblib` and verified by reloading and asserting identical outputs.
+<details open>
+<summary><strong>Explore ClaimShield</strong></summary>
+
+1. [Project Overview](#-project-overview)
+2. [Problem Statement](#-problem-statement)
+3. [Key Features](#-key-features)
+4. [System Architecture](#-system-architecture)
+5. [Technology Stack](#-technology-stack)
+6. [Machine Learning Pipeline](#-machine-learning-pipeline)
+7. [Model Evaluation](#-model-evaluation)
+8. [Application Modules](#-application-modules)
+9. [Database Design](#-database-design)
+10. [Project Structure](#-project-structure)
+11. [Installation and Setup](#-installation-and-setup)
+12. [Running the Application](#-running-the-application)
+13. [API Reference](#-api-reference)
+14. [Testing](#-testing)
+15. [Security](#-security)
+16. [Responsible AI and Limitations](#-responsible-ai-and-limitations)
+17. [Future Enhancements](#-future-enhancements)
+18. [Contributing](#-contributing)
+19. [License](#-license)
+
+</details>
 
 ---
 
-## 4. Application Architecture & Technology Stack
+## 🚀 Project Overview
 
-![ClaimShield Architecture](architecture.png)
+ClaimShield is a full-stack healthcare insurance claim fraud detection application integrating machine learning, backend APIs, database persistence, and an interactive frontend.
 
-- **ML & Notebook:** Python 3.12, scikit-learn, XGBoost, SHAP, pandas, numpy, matplotlib, seaborn, joblib, Jupyter
-- **Backend:** FastAPI, Pydantic v2, PyMongo (`AsyncMongoClient`), Argon2 (`argon2-cffi`), PyJWT, Uvicorn
-- **Database:** MongoDB Atlas (`claimshield`)
-- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Recharts, TanStack Query, TanStack Table, React Hook Form, Zod, Axios, Framer Motion, Lucide React
+The system analyzes healthcare insurance claim information and generates probabilistic fraud-risk predictions.
 
-### Directory Structure
+It provides healthcare claims teams with tools to:
+
+- Manage insurance claims.
+- Identify potentially suspicious claims.
+- Generate ML-powered risk assessments.
+- Investigate flagged claims.
+- Monitor model performance.
+- Visualize fraud analytics.
+- Generate reports.
+- Maintain audit trails.
+
+> **Core principle:** ClaimShield supports human investigation. A machine learning prediction is a risk signal, not proof of fraudulent activity.
+
+---
+
+## 🎯 Problem Statement
+
+Healthcare insurance fraud can involve:
+
+- Phantom billing.
+- Upcoding.
+- Unnecessary medical procedures.
+- Suspicious billing patterns.
+- Unusual provider-patient relationships.
+- Abnormal claim amounts.
+- Inconsistent claim information.
+
+Traditional manual auditing cannot always examine every claim efficiently.
+
+ClaimShield addresses this challenge through machine learning-based risk assessment and centralized investigation management.
+
+### Project Objectives
+
+| Objective | Description |
+|---|---|
+| Fraud Detection | Identify potentially fraudulent claims |
+| Risk Assessment | Generate probability-based risk scores |
+| ML Evaluation | Compare multiple classification algorithms |
+| Claim Management | Maintain and manage claim records |
+| Investigation | Support SIU review workflows |
+| Analytics | Visualize claim and fraud patterns |
+| Security | Implement authentication and role-based access |
+| Reporting | Generate operational reports |
+
+---
+
+## ✨ Key Features
+
+### 🧠 Machine Learning Intelligence
+
+- Multiple classification algorithms.
+- Feature engineering.
+- Data preprocessing.
+- Hyperparameter optimization.
+- Ensemble learning.
+- Model comparison.
+- Feature importance.
+- SHAP explainability.
+- Fraud probability estimation.
+
+### 📊 Interactive Analytics
+
+- Total claims overview.
+- Fraud-risk distribution.
+- Claim trends.
+- Provider analytics.
+- Prediction history.
+- Model performance charts.
+- Confusion matrix.
+- ROC and Precision-Recall curves.
+
+### 🏥 Claim Management
+
+- Create insurance claims.
+- View claim details.
+- Update claim information.
+- Search and filter claims.
+- Track prediction results.
+
+### 🔍 Investigation Management
+
+- Review suspicious claims.
+- Assign investigations.
+- Track investigation status.
+- Add investigation notes.
+- Record human decisions.
+
+### 🔐 Authentication and Security
+
+- User registration.
+- Secure login.
+- JWT authentication.
+- Argon2 password hashing.
+- Role-based access control.
+- Protected application routes.
+- Audit logging.
+
+### 📑 Reports and Notifications
+
+- Generate reports.
+- Monitor notifications.
+- Track important activities.
+- Review system events.
+
+---
+
+## 🏗️ System Architecture
+
+ClaimShield follows a modular full-stack architecture.
+
+```mermaid
+flowchart TB
+    U["👤 User / Administrator"]
+
+    subgraph FRONTEND["Frontend Layer"]
+        UI["React + TypeScript"]
+        DASH["Dashboard and Analytics"]
+        CLAIM["Claims and Investigations"]
+        MODELUI["Model Evaluation"]
+    end
+
+    subgraph BACKEND["Backend Layer"]
+        API["FastAPI Application"]
+        AUTH["Authentication and RBAC"]
+        ROUTES["REST API Routes"]
+        SERVICE["Business Services"]
+    end
+
+    subgraph ML["Machine Learning Layer"]
+        PRE["Feature Engineering"]
+        PIPE["Saved ML Pipeline"]
+        PRED["Fraud Risk Prediction"]
+        EXPLAIN["Model Explainability"]
+    end
+
+    subgraph DATABASE["Persistence Layer"]
+        MONGO[("MongoDB Atlas")]
+    end
+
+    U --> UI
+    UI --> DASH
+    UI --> CLAIM
+    UI --> MODELUI
+
+    DASH --> API
+    CLAIM --> API
+    MODELUI --> API
+
+    API --> AUTH
+    API --> ROUTES
+    ROUTES --> SERVICE
+
+    SERVICE --> PRE
+    PRE --> PIPE
+    PIPE --> PRED
+    PRED --> EXPLAIN
+
+    SERVICE <--> MONGO
+```
+
+### Prediction Workflow
+
+```mermaid
+flowchart TD
+    A["Submit Healthcare Claim"] --> B["Validate Input"]
+    B --> C["Preprocess Claim Data"]
+    C --> D["Feature Engineering"]
+    D --> E["Load Saved ML Pipeline"]
+    E --> F["Generate Fraud Probability"]
+    F --> G["Assign Risk Category"]
+    G --> H["Save Prediction"]
+    H --> I["Display Result"]
+    I --> J["Human Investigation"]
+    J --> K["Record Investigation Outcome"]
+```
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| UI Components | Custom UI Components, Lucide React |
+| Animations | Framer Motion |
+| Charts | Recharts |
+| State Management | TanStack Query |
+| Forms | React Hook Form, Zod |
+| HTTP Client | Axios |
+| Backend | Python, FastAPI |
+| Validation | Pydantic |
+| Database | MongoDB Atlas |
+| Database Driver | PyMongo AsyncMongoClient |
+| Authentication | JWT |
+| Password Security | Argon2 |
+| Machine Learning | Scikit-learn, XGBoost |
+| Data Processing | Pandas, NumPy |
+| Explainability | SHAP |
+| Model Persistence | Joblib |
+| Notebook | Jupyter Notebook |
+| Testing | Pytest, Frontend Test Framework |
+
+---
+
+## 🤖 Machine Learning Pipeline
+
+The ML implementation is documented in:
+
+`notebooks/final_ml_project.ipynb`
+
+### Dataset Information
+
+| Attribute | Value |
+|---|---|
+| Dataset | Synthetic Healthcare Claims |
+| File | `dataset/synthetic_health_claims.csv` |
+| Original Rows | 20,100 |
+| Original Columns | 30 |
+| Target Variable | `Is_Fraudulent` |
+| Prediction Unit | Individual Insurance Claim |
+| Cleaned Dataset | `dataset/processed/claims_cleaned.csv` |
+
+### Data Processing
+
+1. Dataset loading.
+2. Data inspection.
+3. Data-quality validation.
+4. Duplicate and contradictory-record handling.
+5. Exploratory data analysis.
+6. Feature engineering.
+7. Feature selection.
+8. Data splitting.
+9. Preprocessing pipeline construction.
+
+### Models Compared
+
+| Model | Purpose |
+|---|---|
+| Dummy Classifier | Baseline |
+| Logistic Regression | Linear classification |
+| Decision Tree | Rule-based classification |
+| Random Forest | Ensemble classification |
+| Gradient Boosting | Boosting |
+| AdaBoost | Adaptive boosting |
+| XGBoost | Gradient boosting |
+| Tuned Gradient Boosting | Hyperparameter optimization |
+| Tuned Random Forest | Hyperparameter optimization |
+| Tuned XGBoost | Hyperparameter optimization |
+| Soft Voting | Ensemble learning |
+| Stacking | Ensemble learning |
+
+### Model Evaluation Metrics
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- ROC-AUC
+- PR-AUC
+- Confusion Matrix
+- Classification Report
+- Cross-validation
+
+### Explainability and Diagnostics
+
+- Feature Importance.
+- Permutation Importance.
+- SHAP TreeExplainer.
+- Model Diversity.
+- Learning Curves.
+- False Positive Analysis.
+- False Negative Analysis.
+
+### Saved Model Artifacts
+
+```text
+models/
+├── model_pipeline.joblib
+├── model_metadata.json
+├── model_evaluation.json
+└── model_comparison.json
+```
+
+The complete preprocessing and classification pipeline is persisted so the backend can use consistent feature transformations during inference.
+
+---
+
+## 📈 Model Evaluation
+
+The following results are reported in the supplied project evaluation documentation for the tuned XGBoost model on the untouched synthetic test split.
+
+| Metric | Reported Result |
+|---|---:|
+| Accuracy | 87.86% |
+| Precision | 92.35% |
+| Recall | 55.30% |
+| F1-Score | 69.17% |
+| ROC-AUC | 0.8826 |
+| PR-AUC | 0.8191 |
+
+### Confusion Matrix
+
+| Actual / Predicted | Not Fraud | Fraud |
+|---|---:|---:|
+| Not Fraud | 2,959 | 45 |
+| Fraud | 439 | 543 |
+
+**Interpretation:** The reported model has high precision but misses some fraudulent examples. Recall and false-negative reduction are important areas for further improvement.
+
+For reproducible results, refer to:
+
+- `models/model_evaluation.json`
+- `models/model_comparison.json`
+
+---
+
+## 🖥️ Application Modules
+
+| Module | Functionality |
+|---|---|
+| Landing Page | Project introduction |
+| Authentication | Sign In and Sign Up |
+| Dashboard | Application overview |
+| Claims | Claim management |
+| Fraud Prediction | ML-based risk assessment |
+| Prediction History | Previous predictions |
+| Investigations | SIU investigation workflow |
+| Analytics | Fraud and claim analytics |
+| Provider Analytics | Provider-level analysis |
+| Model Performance | Evaluation metrics |
+| Model Comparison | Compare algorithms |
+| Explainability | Feature importance |
+| Reports | Report generation |
+| Notifications | System notifications |
+| User Management | Administrative user management |
+| Audit Logs | Activity monitoring |
+| Profile | User account management |
+
+---
+
+## 🗄️ Database Design
+
+**Database:** MongoDB Atlas  
+**Database Name:** `claimshield`
+
+Main collections:
+
+| Collection | Purpose |
+|---|---|
+| users | User accounts and roles |
+| claims | Healthcare claim records |
+| predictions | ML prediction history |
+| investigations | Investigation records |
+| notifications | User notifications |
+| reports | Generated reports |
+| audit_logs | System activity history |
+| model_versions | Model metadata and versions |
+
+The backend manages all database access. The frontend does not connect directly to MongoDB.
+
+---
+
+## 📁 Project Structure
 
 ```text
 ClaimShield/
+│
 ├── dataset/
 │   ├── synthetic_health_claims.csv
 │   ├── raw/
 │   ├── processed/
 │   └── reports/
+│
 ├── ml_core/
 │   └── features.py
+│
 ├── notebooks/
 │   └── final_ml_project.ipynb
+│
 ├── models/
 │   ├── model_pipeline.joblib
 │   ├── model_metadata.json
 │   ├── model_evaluation.json
 │   └── model_comparison.json
+│
 ├── backend/
 │   ├── app.py
-│   ├── routes/
-│   ├── models/
-│   ├── schemas/
-│   ├── services/
 │   ├── database/
 │   ├── middleware/
-│   ├── utils/
+│   ├── models/
+│   ├── routes/
+│   ├── schemas/
+│   ├── services/
 │   ├── tests/
+│   ├── utils/
 │   ├── requirements.txt
 │   └── .env.example
+│
 ├── frontend/
 │   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── routes/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   └── types/
 │   ├── package.json
-│   ├── tsconfig.json
 │   ├── vite.config.ts
 │   └── .env.example
+│
+├── scripts/
 ├── architecture.png
 ├── README.md
 └── requirements.txt
@@ -104,114 +485,401 @@ ClaimShield/
 
 ---
 
-## 5. Windows Local Setup & Execution (No Docker)
+# ⚙️ Installation and Setup
 
-### 1. Configure Environment Variables
-1. Copy `backend/.env.example` to `backend/.env` and set your MongoDB Atlas URI and generated `JWT_SECRET`:
-   ```env
-   MONGODB_URL=YOUR_MONGODB_ATLAS_CONNECTION_STRING
-   MONGODB_DATABASE=claimshield
-   JWT_SECRET=YOUR_GENERATED_SECRET
-   JWT_EXPIRE_MINUTES=720
-   CORS_ORIGINS=http://localhost:5173
-   MODEL_JOBLIB_PATH=../models/model_pipeline.joblib
-   MODEL_METADATA_PATH=../models/model_metadata.json
-   ```
-2. Copy `frontend/.env.example` to `frontend/.env`:
-   ```env
-   VITE_API_URL=http://127.0.0.1:8000
-   ```
+## Prerequisites
 
-### 2. Install Python Dependencies & Train/Verify Model
-From the project root (`ClaimShield/`):
+Install the following:
+
+- Python 3.12
+- Node.js and npm
+- Git
+- MongoDB Atlas account
+- VS Code (recommended)
+
+> ClaimShield is configured to run locally without Docker.
+
+## 1. Clone Repository
+
+```bash
+git clone https://github.com/vishnuk885/ClaimShield.git
+```
+
+```bash
+cd ClaimShield
+```
+
+## 2. Create Python Virtual Environment
+
 ```powershell
 python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-pip install -r backend\requirements.txt
-```
-To regenerate and execute the full 33-section notebook:
-```powershell
-python scripts\generate_notebook.py
-jupyter nbconvert --to notebook --execute notebooks\final_ml_project.ipynb --inplace --ExecutePreprocessor.timeout=1200
 ```
 
-### 3. Bootstrap First Administrator (Optional CLI)
-Public signup always assigns the `CLAIMS_OFFICER` role. To provision the first `ADMIN` account safely:
+Activate:
+
+```powershell
+.venv\Scripts\activate
+```
+
+## 3. Install Backend Dependencies
+
+```powershell
+pip install -r requirements.txt
+```
+
+```powershell
+pip install -r backend\requirements.txt
+```
+
+## 4. Configure MongoDB Atlas
+
+Create a MongoDB Atlas cluster.
+
+Create a database user and configure network access.
+
+Create a database named:
+
+```text
+claimshield
+```
+
+Copy:
+
+```text
+backend/.env.example
+```
+
+to:
+
+```text
+backend/.env
+```
+
+Configure:
+
+```env
+MONGODB_URL=YOUR_MONGODB_ATLAS_CONNECTION_STRING
+MONGODB_DATABASE=claimshield
+
+JWT_SECRET=YOUR_GENERATED_SECRET
+JWT_EXPIRE_MINUTES=720
+
+CORS_ORIGINS=http://localhost:5173
+
+MODEL_JOBLIB_PATH=../models/model_pipeline.joblib
+MODEL_METADATA_PATH=../models/model_metadata.json
+```
+
+**Security:** Never commit your actual `.env` file or expose MongoDB credentials.
+
+## 5. Configure Frontend
+
+Copy:
+
+```text
+frontend/.env.example
+```
+
+to:
+
+```text
+frontend/.env
+```
+
+Configure:
+
+```env
+VITE_API_URL=http://127.0.0.1:8000
+```
+
+## 6. Bootstrap Administrator
+
+From the project root:
+
 ```powershell
 python -m backend.utils.bootstrap_admin --email admin@claimshield.local --password YourStrongPassword123 --name "ClaimShield Admin"
 ```
 
-### 4. Start the FastAPI Backend
+Use a strong, unique password.
+
+## 7. Install Frontend Dependencies
+
+```powershell
+cd frontend
+```
+
+```powershell
+npm install
+```
+
+---
+
+# 🚀 Running the Application
+
+ClaimShield requires two terminal windows.
+
+### Terminal 1 — Backend
+
 From the project root:
+
 ```powershell
 .venv\Scripts\activate
+```
+
+```powershell
 uvicorn backend.app:app --reload
 ```
-- Backend API: `http://127.0.0.1:8000`
-- Swagger / OpenAPI Docs: `http://127.0.0.1:8000/docs`
 
-### 5. Start the React Frontend
-Open a second PowerShell terminal:
+Backend:
+
+http://127.0.0.1:8000
+
+API Documentation:
+
+http://127.0.0.1:8000/docs
+
+### Terminal 2 — Frontend
+
 ```powershell
 cd frontend
-npm install
+```
+
+```powershell
 npm run dev
 ```
-- Frontend App: `http://localhost:5173`
+
+Frontend:
+
+http://localhost:5173
+
+### Application Workflow
+
+1. Open the frontend.
+2. Register or sign in.
+3. Access the dashboard.
+4. Create or select a healthcare claim.
+5. Run fraud-risk prediction.
+6. Review the prediction and risk score.
+7. Send flagged claims for human investigation.
+8. Review analytics and reports.
 
 ---
 
-## 6. Key API Endpoints
+## 🔌 API Reference
 
-- `GET /health` — Live API, MongoDB Atlas ping, and `.joblib` model readiness status
-- `POST /predict` — Runs live fraud risk inference via `model_pipeline.joblib`
-- `POST /api/auth/signup`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
-- `GET/POST /api/claims`, `GET/PUT/DELETE /api/claims/{id}`
-- `GET /api/predictions`
-- `GET/POST /api/investigations`, `GET/PUT /api/investigations/{id}`, `POST /api/investigations/{id}/notes`, `POST /api/investigations/{id}/decision`
-- `GET /api/analytics/overview`, `/api/analytics/claims`, `/api/analytics/fraud`, `/api/analytics/providers`
-- `GET /api/models/current`, `/versions`, `/metrics`, `/comparison`, `/confusion-matrix`, `/roc-curve`, `/precision-recall-curve`, `/feature-importance`, `/cross-validation`, `/error-analysis`
-- `GET /api/notifications`, `PATCH /api/notifications/{id}/read`, `PATCH /api/notifications/read-all`
-- `GET /api/reports`, `POST /api/reports/generate`, `GET /api/reports/{id}`
-- `GET/POST /api/admin/users`, `PATCH /api/admin/users/{id}`, `GET /api/admin/audit-logs`, `GET /api/admin/system-status`, `POST /api/admin/import-synthetic-sample`
+Base URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+### Health
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | API, database and model health |
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/signup` | Register user |
+| POST | `/api/auth/login` | Authenticate |
+| POST | `/api/auth/logout` | Logout |
+| GET | `/api/auth/me` | Current user |
+
+### Claims
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/claims` | List claims |
+| POST | `/api/claims` | Create claim |
+| GET | `/api/claims/{id}` | Get claim |
+| PUT | `/api/claims/{id}` | Update claim |
+| DELETE | `/api/claims/{id}` | Delete claim |
+
+### Predictions
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/predict` | Generate fraud prediction |
+| GET | `/api/predictions` | Prediction history |
+
+### Investigations
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/investigations` | List investigations |
+| POST | `/api/investigations` | Create investigation |
+| GET | `/api/investigations/{id}` | Investigation details |
+| PUT | `/api/investigations/{id}` | Update investigation |
+
+### Analytics and Models
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/analytics/overview` | Overview analytics |
+| GET | `/api/analytics/claims` | Claim analytics |
+| GET | `/api/analytics/fraud` | Fraud analytics |
+| GET | `/api/models/current` | Current model |
+| GET | `/api/models/metrics` | Model metrics |
+| GET | `/api/models/comparison` | Model comparison |
+| GET | `/api/models/confusion-matrix` | Confusion matrix |
+| GET | `/api/models/feature-importance` | Feature importance |
+
+Additional endpoints are documented in the FastAPI Swagger interface.
 
 ---
 
-## 7. Observed Model Evaluation & Verified Test Results
+## 🧪 Testing
 
-### Model Selection & Untouched Test Metrics (`Tuned XGBoost` via RandomizedSearchCV)
-Evaluated on the untouched 20% test split (`3,986` cleaned synthetic claims):
-- **Accuracy:** `87.86%` (`0.8786`)
-- **Precision:** `92.35%` (`0.9235`)
-- **Recall:** `55.30%` (`0.5530`)
-- **F1-Score:** `69.17%` (`0.6917`)
-- **ROC-AUC:** `0.8826`
-- **PR-AUC:** `0.8191`
-- **Confusion Matrix:** `TN = 2,959`, `FP = 45`, `FN = 439`, `TP = 543`
+### Backend Tests
 
-*(Full validation comparison across 12 candidates including Baseline, Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, AdaBoost, XGBoost, Tuned GB, Tuned RF, Tuned XGBoost, Soft Voting Ensemble, and Stacking Ensemble is saved in `models/model_comparison.json` and `models/model_evaluation.json`.)*
-
-### Testing Instructions & Verified Outcomes
+From the project root:
 
 ```powershell
-# Backend & ML tests (5 passed: ML pipeline reload + FastAPI + MongoDB Atlas CRUD/RBAC/Predict)
 .venv\Scripts\pytest.exe backend\tests -v
+```
 
-# Frontend unit & integration tests (3 passed: Sign In, Sign Up, Fraud Prediction integration)
+### Frontend Tests
+
+```powershell
 cd frontend
+```
+
+```powershell
 npm test
+```
+
+### Frontend Production Build
+
+```powershell
 npm run build
 ```
 
+### ML Notebook Execution
+
+From the project root:
+
+```powershell
+python scripts\generate_notebook.py
+```
+
+```powershell
+jupyter nbconvert --to notebook --execute notebooks\final_ml_project.ipynb --inplace --ExecutePreprocessor.timeout=1200
+```
+
 ---
 
-## 8. Limitations, Ethics & Responsible Use
+## 🔐 Security
 
-- **Synthetic Training Data:** Patterns reflect `synthetic_health_claims.csv`; retraining on real audited payer claims is required prior to clinical/financial deployment.
-- **No Automated Rejections:** Predictions serve strictly as risk triage scores for human Fraud Analysts and Auditors.
-- **Fairness & Privacy:** Patient/hospital identifiers are excluded from ML features; sensitive credentials remain isolated in `backend/.env`.
-=======
-# ClaimShield
-ClaimShield is an ML-powered healthcare insurance fraud detection platform that analyzes insurance claims, predicts potential fraud, assesses risk levels, and provides interactive dashboards, analytics, and investigation tools to support faster, data-driven decisions.
->>>>>>> 971d74f33c7d0550ead5429ffbe189da692e0225
+ClaimShield incorporates security measures including:
+
+- JWT-based authentication.
+- Argon2 password hashing.
+- Role-based access control.
+- Protected API endpoints.
+- Backend-side request validation.
+- MongoDB credential isolation.
+- Audit logging.
+- Environment-based configuration.
+
+Never commit:
+
+- `.env`
+- MongoDB passwords.
+- JWT secrets.
+- Private credentials.
+- API keys.
+
+---
+
+## ⚖️ Responsible AI and Limitations
+
+**Important: ClaimShield is an academic and research-oriented fraud-risk assessment project.**
+
+### Synthetic Dataset
+
+The model is trained using a synthetic healthcare insurance claims dataset.
+
+Its evaluation results do not establish real-world insurance fraud detection performance.
+
+### Human Decision-Making
+
+A high-risk prediction does not prove fraud.
+
+All flagged claims should undergo appropriate human investigation.
+
+ClaimShield must not automatically reject healthcare claims based solely on machine learning predictions.
+
+### Further Validation Required
+
+Before real-world deployment, the system requires:
+
+- Validation using representative audited claims.
+- External testing.
+- Bias and fairness evaluation.
+- Privacy and regulatory review.
+- Model monitoring.
+- Human investigator feedback.
+
+---
+
+## 🔮 Future Enhancements
+
+| Enhancement | Description |
+|---|---|
+| Real-World Dataset Integration | Train on audited insurance claims |
+| Advanced Explainable AI | Improve claim-level explanations |
+| Model Monitoring | Track model drift and performance |
+| Advanced Fraud Patterns | Detect suspicious provider networks |
+| Real-Time Notifications | Improve investigation alerts |
+| Advanced Analytics | Expand trend and anomaly analysis |
+| Model Versioning | Support controlled model updates |
+| Fairness Monitoring | Evaluate performance across groups |
+| Deployment | Prepare secure production infrastructure |
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement your changes.
+4. Run the relevant tests.
+5. Submit a pull request.
+
+```bash
+git checkout -b feature/your-feature
+git add .
+git commit -m "Add your feature"
+git push origin feature/your-feature
+```
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+See the `LICENSE` file for details.
+
+---
+
+<div align="center">
+
+# 🛡️ ClaimShield
+
+### Smarter Claim Analysis. Better Risk Visibility. Human-Led Decisions.
+
+**Machine Learning × Healthcare Analytics × Fraud Investigation**
+
+[GitHub Repository](https://github.com/vishnuk885/ClaimShield)
+
+<br/>
+
+⭐ If you find this project interesting, consider giving it a star!
+
+</div>
